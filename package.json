@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "textures": "node scripts/build-pcb-textures.mjs",
+    "prebuild": "npm run textures",
+    "predev": "npm run textures",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
@@ -12,6 +15,8 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "gerber-to-svg": "^4.2.8",
+    "sharp": "^0.34.1",
     "vite": "^6.0.3"
   }
 }
