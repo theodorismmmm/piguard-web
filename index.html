@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PiHoleGuard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 24 28" aria-hidden="true">
+            <path d="M12 1.5L22 5.5V14.5L12 26.5L2 14.5V5.5L12 1.5Z" fill="currentColor" />
+            <path d="M7.5 13.5L10.5 16.5L16.5 9.5" fill="none" stroke="#0b0f14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h1>PiHoleGuard</h1>
+            <p>by theodorismmmm</p>
+          </div>
+        </div>
+        <div class="view-tools">
+          <button id="mode-front" class="chip active" type="button">Front</button>
+          <button id="mode-free" class="chip" type="button">3D</button>
+          <button id="reset-view" class="chip" type="button">Reset</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <section id="viewport" class="viewport">
+          <canvas id="scene"></canvas>
+          <div class="glow-ring" aria-hidden="true"></div>
+        </section>
+
+        <aside class="panel">
+          <section class="block">
+            <h2>Power</h2>
+            <label class="row">
+              <span>USB power</span>
+              <input id="usb-power" type="checkbox" />
+            </label>
+            <label class="stack">
+              <span class="row"><span>Battery</span><strong id="battery-label">79%</strong></span>
+              <input id="battery" type="range" min="1" max="100" value="79" />
+            </label>
+            <label class="row">
+              <span>Acrylic case</span>
+              <input id="show-case" type="checkbox" />
+            </label>
+            <label class="row">
+              <span>Click sound</span>
+              <input id="click-sound" type="checkbox" checked />
+            </label>
+          </section>
+
+          <section class="block">
+            <h2>Keys</h2>
+            <ul class="keys">
+              <li><kbd>↑</kbd><kbd>↓</kbd> navigate</li>
+              <li><kbd>→</kbd> / <kbd>Enter</kbd> OK</li>
+              <li><kbd>Backspace</kbd> / <kbd>Esc</kbd> BACK</li>
+              <li><kbd>P</kbd> power</li>
+            </ul>
+            <div class="pad" aria-label="On-screen buttons">
+              <button type="button" data-key="up">UP</button>
+              <button type="button" data-key="back">BACK</button>
+              <button type="button" data-key="ok">OK</button>
+              <button type="button" data-key="right">RIGHT</button>
+              <button type="button" data-key="down">DOWN</button>
+              <button type="button" class="pwr" data-key="pwr">PWR</button>
+            </div>
+          </section>
+
+          <section class="block note">
+            <p>Simulated SH1106 panel and PiHoleGuard HAT. Touch the buttons on the board or use the pad.</p>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
