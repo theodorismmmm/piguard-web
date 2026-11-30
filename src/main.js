@@ -91,21 +91,21 @@ function onPointerDown(e) {
   const key = viewer.pick(e.clientX, e.clientY)
   if (!key) return
   e.preventDefault()
+  e.stopPropagation()
   activePointer = e.pointerId
-  viewport.setPointerCapture?.(e.pointerId)
   fireKey(key, true)
 }
 
 function onPointerUp(e) {
   if (activePointer != null && e.pointerId !== activePointer) return
+  if (activePointer == null) return
   activePointer = null
   viewer.releaseAll()
 }
 
-viewport.addEventListener('pointerdown', onPointerDown)
-viewport.addEventListener('pointerup', onPointerUp)
-viewport.addEventListener('pointercancel', onPointerUp)
-viewport.addEventListener('pointerleave', onPointerUp)
+viewport.addEventListener('pointerdown', onPointerDown, true)
+window.addEventListener('pointerup', onPointerUp)
+window.addEventListener('pointercancel', onPointerUp)
 
 document.querySelectorAll('[data-key]').forEach((el) => {
   const key = el.getAttribute('data-key')
