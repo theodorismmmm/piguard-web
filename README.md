@@ -4,6 +4,7 @@
 
 ```bash
 npm install
+npm run textures
 npm run dev
 ```
 
@@ -12,6 +13,12 @@ npm run dev
 ```bash
 npm run build
 npm run preview
+```
+
+## PCB textures
+
+```bash
+npm run textures
 ```
 
 ## Deploy
